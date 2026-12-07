@@ -31,6 +31,21 @@ module.exports = (err, req, res, next) => {
       error = new ErrorHandler(message, 404)
     }
 
+    if(err.code === 11000){
+      let message = `Dupliate  ${Object.keys(err.keyValue)} error`;
+      error = new ErrorHandler(message)
+    }
+
+    if(err.name === 'JSONWebTokenError'){
+      let message = 'JSON Web token is invalid. try again';
+      error = new ErrorHandler(message);
+    }
+
+    if(err.name === 'TokenExpiredError'){
+      let message = 'JSON Web token is Expired. try again';
+      error = new ErrorHandler(message);
+    }
+
      res.status(err.statusCode).json({
             success: false,
             message: error.message || 'Internal Server Error',
