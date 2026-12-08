@@ -139,6 +139,18 @@ authMethods.resetPassword = catchAsyncError(async (req,res,next)=> {
         sendToken(data,201,res);
 
 
+    });
+
+    authMethods.getUserProfile =  catchAsyncError(async(req,res,next) => {
+        console.log(req.user);
+        const user = await userModel.find(req.user._id);
+
+        if(user){
+            return res.status(200).json({
+                status:"User Data Fetched Successfully",
+                data:user
+            })
+        }
     })
 
 module.exports = authMethods;
